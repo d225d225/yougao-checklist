@@ -12,7 +12,7 @@ import pandas as pd
 import streamlit as st
 import streamlit.components.v1 as components
 
-from core import ai, media, model, sheet, style
+from core import ai, media, model, plan, sheet, style
 from core.storage import CONFIG_NAME, StoreError, make_store
 
 st.set_page_config(page_title="優高檢核表", layout="wide", initial_sidebar_state="expanded")
@@ -242,6 +242,9 @@ with tab_home:
     c2.markdown(style.stat(n_photos, "檢核表照片"), unsafe_allow_html=True)
     c3.markdown(style.stat(data.get("updated_at") or "—", "最後更新"), unsafe_allow_html=True)
 
+    with st.expander("📖 計畫架構對照（115–117 學年度計畫書目錄）"):
+        st.markdown(style.outline_html(plan.OUTLINE, subplan), unsafe_allow_html=True)
+
     st.markdown("#### 雲端檢核表")
     doc_links(data.get("doc"))
     if store.remote and acts and st.button("重新產生 Google 文件"):
@@ -308,6 +311,8 @@ with tab_add:
     draft = draft_state()
     stage = 3 if draft.get("result") else 1
     st.markdown(style.steps(stage), unsafe_allow_html=True)
+    with st.expander("📖 計畫架構對照：我的成果屬於哪一部分？", expanded=not draft.get("result")):
+        st.markdown(style.outline_html(plan.OUTLINE, subplan), unsafe_allow_html=True)
 
     if not draft.get("result"):
         files = st.file_uploader(

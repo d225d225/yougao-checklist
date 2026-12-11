@@ -57,6 +57,13 @@ h1, h2, h3, h4, .serif {{ font-family: 'Noto Serif TC', serif !important; color:
 .stat .l {{ color: {TEXT}; font-size: .85rem; }}
 
 /* 步驟列 */
+.outline {{ background: #FFFBF2; border: 1px solid {LEAF_BROWN}55; border-radius: 10px; padding: 10px 16px; color: {TEXT}; }}
+.outline .sec {{ margin: 6px 0 10px; padding: 6px 10px; border-radius: 8px; border-left: 4px solid transparent; }}
+.outline .sec.mine {{ border-left-color: {MAPLE}; background: #fff; }}
+.outline .h {{ font-family: 'Noto Serif TC', serif; font-weight: 900; }}
+.outline .it {{ margin: 4px 0 0 1.2em; }}
+.outline .ex {{ margin-left: 2.4em; font-size: .88rem; }}
+.outline .tag {{ display: inline-block; margin-left: 6px; padding: 0 8px; border-radius: 999px; background: {MAPLE}; color: #fff; font-size: .78rem; }}
 .steps {{ display: flex; gap: 6px; margin: 4px 0 16px; flex-wrap: wrap; }}
 .steps div {{ flex: 1; min-width: 120px; text-align: center; padding: 8px 6px; border-radius: 8px;
   background: #EFE5CF; color: {TEXT}; font-size: .9rem; border: 1px solid transparent; }}
@@ -137,3 +144,20 @@ def steps(current: int) -> str:
 
 def stat(n, label: str) -> str:
     return f'<div class="card stat"><div class="n">{n}</div><div class="l">{label}</div></div>'
+
+
+def outline_html(outline, subplan: str) -> str:
+    """計畫書目錄；目前子計畫所屬的那一大項加框標示。"""
+    import html as _h
+    letter = subplan[:1]
+    parts = []
+    for key, head, items in outline:
+        mine = key == letter
+        tag = f"<span class='tag'>{_h.escape(subplan)} 屬於這裡</span>" if mine else ""
+        rows = "".join(
+            f"<div class='it'><b>{_h.escape(code)}</b>　{_h.escape(name)}</div>"
+            f"<div class='ex'>常見成果：{_h.escape(ex)}</div>"
+            for code, name, ex in items
+        )
+        parts.append(f"<div class='sec{' mine' if mine else ''}'><div class='h'>{_h.escape(head)}{tag}</div>{rows}</div>")
+    return "<div class='outline'>" + "".join(parts) + "</div>"
