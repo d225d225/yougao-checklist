@@ -322,7 +322,7 @@ with tab_add:
             key=f"uploader_{st.session_state.get('uploader_nonce', 0)}",
         )
         note = st.text_area("補充說明（選填）", placeholder="例：國中部凱比機器人比賽，12 人參加，得到佳作", key="d_note")
-        use_example = st.checkbox("附上 reference 的去年範例給 AI 參考（較慢、費用較高）", value=False)
+        use_example = False  # 已移除「附上 reference 範例」選項以節省費用
         if st.button("② 交給 AI 整理", type="primary", disabled=not files and not note):
             require_api_key()
             uploads = [media.Upload(f.name, f.getvalue(), f.type or "") for f in (files or [])]
