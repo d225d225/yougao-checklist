@@ -7,8 +7,9 @@ import anthropic
 
 from core import plan
 
-EXTRACT_MODEL = "claude-sonnet-5-5"
-SUMMARY_MODEL = "claude-opus-5-5"
+# 省錢設定：整理單一活動用 Haiku（約為 Sonnet 的 1/20 價格），年度彙整用 Sonnet（約為 Opus 的一半）
+EXTRACT_MODEL = "claude-haiku-5-5"
+SUMMARY_MODEL = "claude-sonnet-5-5"
 
 STYLE_GUIDE = """\
 你是新北市立永平高中「高中優質化計畫」的行政助理，協助組長填寫
